@@ -154,6 +154,14 @@ public abstract class Attraction {
         return servedHistory.size();
     }
 
+    public ArrayList<Visitor> getServedHistory() {
+        return new ArrayList<>(servedHistory);
+    }
+
+    public LinkedList<Visitor> getWaitingLine() {
+        return new LinkedList<>(waitingLine);
+    }
+
     public void displayHistory() {
         System.out.println("History of " + name + " (" + servedHistory.size()
                 + " records, in the order served):");

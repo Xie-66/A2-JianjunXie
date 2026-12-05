@@ -177,6 +177,33 @@ public class AssignmentTwo {
         System.out.println("Cycles run by " + magicShow.getName() + ": " + magicShow.getCyclesRun());
 
         System.out.println("END OF PART 5");
+        
+        // ==================== PART 6: MANAGING THE PARK ====================
+        System.out.println("\n===== PART 6: MANAGING THE PARK =====");
+
+        Park park = new Park("Sunshine Theme Park");
+
+        park.registerAttraction(coaster);
+        park.registerAttraction(ferrisWheel);
+        park.registerAttraction(magicShow);
+        park.registerAttraction(dolphinShow);
+
+        System.out.println("-- Duplicate registration is refused --");
+        park.registerAttraction(coaster);
+
+        System.out.println("-- Lookup by identifier --");
+        park.findAttraction("R01");
+        park.findAttraction("S02");
+        park.findAttraction("R99");
+
+        System.out.println("-- Seat counts per attraction --");
+        park.reportSeatCounts();
+
+        System.out.println("-- Distinct visitors across the park --");
+        park.reportDistinctVisitors();
+
+        System.out.println("END OF PART 6");
+
 
 
     }
