@@ -24,6 +24,26 @@ public class Ride extends Attraction implements Inspectable {
     }
 
     @Override
+    public void runCycle() {
+        System.out.println(getName() + " is trying to run a cycle");
+        if (!hasOperator()) {
+            System.out.println("  refused: no operator is assigned");
+            return;
+        }
+        if (isClosed()) {
+            System.out.println("  refused: the ride is closed for inspection");
+            return;
+        }
+        if (waitingLine.isEmpty()) {
+            System.out.println("  refused: nobody is waiting in the line");
+            return;
+        }
+        int served = serveWaitingVisitors(getCapacityPerCycle());
+        System.out.println("  " + served + " visitor(s) dispatched");
+        recordCycle();
+    }
+
+    @Override
     public String getInspectionLabel() {
         return "Ride " + getName() + " (" + getId() + ")";
     }

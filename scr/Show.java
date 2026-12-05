@@ -20,6 +20,21 @@ public class Show extends Attraction {
     }
 
     @Override
+    public void runCycle() {
+        System.out.println(getName() + " is trying to run a cycle");
+        if (!hasOperator()) {
+            System.out.println("  refused: no operator is assigned");
+            return;
+        }
+        if (waitingLine.isEmpty()) {
+            System.out.println("  the house is empty, but the performance still goes ahead");
+        }
+        int served = serveWaitingVisitors(getCapacityPerCycle());
+        System.out.println("  " + served + " visitor(s) admitted to the performance");
+        recordCycle();
+    }
+
+    @Override
     public String toString() {
         return super.toString() + " showTime=" + showTime;
     }

@@ -127,6 +127,57 @@ public class AssignmentTwo {
         coaster.displayHistorySortedByNameThenAge();
 
         System.out.println("END OF PART 4");
+        
+        // ==================== PART 5: OPERATING AN ATTRACTION ====================
+        System.out.println("\n===== PART 5: OPERATING AN ATTRACTION =====");
+
+        Ride ferrisWheel = new Ride("R03", "Ferris Wheel", 2, 1.20);
+        Show magicShow = new Show("S02", "Magic Show", 3, "14:00");
+
+        ferrisWheel.assignOperator(s1);
+        magicShow.assignOperator(s3);
+
+        ferrisWheel.addVisitorToLine(v1);
+        ferrisWheel.addVisitorToLine(v2);
+        ferrisWheel.addVisitorToLine(v3);
+        ferrisWheel.addVisitorToLine(v4);
+        magicShow.addVisitorToLine(v1);
+        magicShow.addVisitorToLine(v2);
+
+        System.out.println("-- Before running any cycle --");
+        ferrisWheel.displayWaitingLine();
+        System.out.println("Cycles run by " + ferrisWheel.getName() + ": " + ferrisWheel.getCyclesRun());
+        System.out.println("Cycles run by " + magicShow.getName() + ": " + magicShow.getCyclesRun());
+
+        System.out.println("-- Ride cycles (capacity 2 per cycle) --");
+        ferrisWheel.runCycle();
+        ferrisWheel.runCycle();
+        ferrisWheel.runCycle();
+
+        System.out.println("-- Show cycles (capacity 3 per cycle) --");
+        magicShow.runCycle();
+        magicShow.runCycle();
+
+        System.out.println("-- Ride refuses while closed for inspection --");
+        ferrisWheel.addVisitorToLine(v2);
+        ferrisWheel.beginInspection();
+        ferrisWheel.runCycle();
+        ferrisWheel.recordInspectionResult(true);
+
+        System.out.println("-- Show refuses without an operator --");
+        magicShow.removeOperator();
+        magicShow.runCycle();
+
+        System.out.println("-- After running --");
+        ferrisWheel.displayWaitingLine();
+        ferrisWheel.displayHistory();
+        magicShow.displayWaitingLine();
+        magicShow.displayHistory();
+        System.out.println("Cycles run by " + ferrisWheel.getName() + ": " + ferrisWheel.getCyclesRun());
+        System.out.println("Cycles run by " + magicShow.getName() + ": " + magicShow.getCyclesRun());
+
+        System.out.println("END OF PART 5");
+
 
     }
 }

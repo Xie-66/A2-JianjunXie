@@ -10,6 +10,7 @@ public abstract class Attraction {
     private final int capacityPerCycle;
     private Staff operator;
     private boolean closed;
+    private int cyclesRun;
     protected final LinkedList<Visitor> waitingLine;
     protected final ArrayList<Visitor> servedHistory;
 
@@ -28,6 +29,7 @@ public abstract class Attraction {
         this.capacityPerCycle = capacityPerCycle;
         this.operator = null;
         this.closed = false;
+        this.cyclesRun = 0;
         this.waitingLine = new LinkedList<>();
         this.servedHistory = new ArrayList<>();
     }
@@ -60,7 +62,13 @@ public abstract class Attraction {
         this.closed = closed;
     }
 
+    public int getCyclesRun() {
+        return cyclesRun;
+    }
+
     public abstract String getType();
+
+    public abstract void runCycle();
 
     public void assignOperator(Staff staff) {
         if (staff == null) {
@@ -185,6 +193,25 @@ public abstract class Attraction {
         for (Visitor visitor : sorted) {
             System.out.println("  " + visitor);
         }
+    }
+
+    // ==================== PART 5: SHARED CYCLE MACHINERY ====================
+
+    protected int serveWaitingVisitors(int maximum) {
+        int served = 0;
+        while (served < maximum && !waitingLine.isEmpty()) {
+            Visitor visitor = waitingLine.removeFirst();
+            servedHistory.add(visitor);
+            System.out.println("  " + name + " served " + visitor.getName()
+                    + " (id=" + visitor.getId() + ")");
+            served++;
+        }
+        return served;
+    }
+
+    protected void recordCycle() {
+        cyclesRun++;
+        System.out.println("  " + name + " completed cycle number " + cyclesRun);
     }
 
     @Override
