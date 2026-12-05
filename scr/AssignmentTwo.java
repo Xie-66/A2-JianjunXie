@@ -1,5 +1,9 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
+
 
 public class AssignmentTwo {
 
@@ -203,6 +207,55 @@ public class AssignmentTwo {
         park.reportDistinctVisitors();
 
         System.out.println("END OF PART 6");
+        
+        // ==================== PART 7: BACKING UP AND RESTORING ====================
+        System.out.println("\n===== PART 7: BACKING UP AND RESTORING =====");
+
+        String backupFile = "park-backup.txt";
+
+        System.out.println("-- Saving the park --");
+        park.saveToFile(backupFile);
+
+        System.out.println("-- Restoring into a fresh park --");
+        Park restored = Park.loadFromFile(backupFile);
+        if (restored != null) {
+            restored.reportSeatCounts();
+            Attraction restoredCoaster = restored.findAttraction("R01");
+            if (restoredCoaster != null) {
+                restoredCoaster.displayWaitingLine();
+                restoredCoaster.displayHistory();
+                System.out.println("Cycles run recorded for "
+                        + restoredCoaster.getName() + ": "
+                        + restoredCoaster.getCyclesRun());
+            }
+        }
+
+        System.out.println("-- Restoring from a missing file --");
+        Park.loadFromFile("no-such-file.txt");
+
+        System.out.println("-- Restoring from a corrupted file --");
+        try (PrintWriter corrupt = new PrintWriter(new FileWriter("corrupted-backup.txt"))) {
+            corrupt.println("PARK,Broken Park");
+            corrupt.println("STAFF,101,Alice Chen,28,Ride Operator");
+            corrupt.println("VISITOR,301,Broken Line,abc,STANDARD");
+            corrupt.println("VISITOR,302,Good Visitor,40,STANDARD");
+            corrupt.println("ATTRACTION,Ride,R90,Surviving Ride,2,1.20,101");
+            corrupt.println("ATTRACTION,Train,X01,Bad Type,2,0,101");
+            corrupt.println("SERVED,R90,302");
+            corrupt.println("SERVED,R90,999");
+            corrupt.println("this line is complete garbage");
+        } catch (IOException e) {
+            System.out.println("Could not create the test file: " + e.getMessage());
+        }
+
+        Park recovered = Park.loadFromFile("corrupted-backup.txt");
+        if (recovered != null) {
+            recovered.reportSeatCounts();
+            recovered.reportDistinctVisitors();
+        }
+
+        System.out.println("END OF PART 7");
+
 
 
 

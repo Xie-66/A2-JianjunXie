@@ -1,0 +1,9 @@
+PARK,Broken Park
+STAFF,101,Alice Chen,28,Ride Operator
+VISITOR,301,Broken Line,abc,STANDARD
+VISITOR,302,Good Visitor,40,STANDARD
+ATTRACTION,Ride,R90,Surviving Ride,2,1.20,101
+ATTRACTION,Train,X01,Bad Type,2,0,101
+SERVED,R90,302
+SERVED,R90,999
+this line is complete garbage
