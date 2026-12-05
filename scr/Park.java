@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class Park {
 
     private final String parkName;
     private final HashMap<String, Attraction> attractions;
     private final HashSet<Visitor> distinctVisitors;
+    private final AtomicInteger totalVisitorsServed;
 
     public Park(String parkName) {
         if (parkName == null || parkName.trim().isEmpty()) {
@@ -22,6 +24,7 @@ public class Park {
         this.parkName = parkName;
         this.attractions = new HashMap<>();
         this.distinctVisitors = new HashSet<>();
+        this.totalVisitorsServed = new AtomicInteger(0);
     }
 
     public String getParkName() {
@@ -43,6 +46,7 @@ public class Park {
             return;
         }
         attractions.put(attraction.getId(), attraction);
+        attraction.setPark(this);
         System.out.println("Registered " + attraction.getType() + " "
                 + attraction.getName() + " (id=" + attraction.getId() + ") in " + parkName);
     }
@@ -92,6 +96,18 @@ public class Park {
         for (Visitor visitor : distinctVisitors) {
             System.out.println("  " + visitor);
         }
+    }
+
+    // ==================== PART 8: PARK-WIDE COUNTER ====================
+
+    public void recordVisitorsServed(int count) {
+        if (count > 0) {
+            totalVisitorsServed.addAndGet(count);
+        }
+    }
+
+    public int getTotalVisitorsServed() {
+        return totalVisitorsServed.get();
     }
 
     // ==================== PART 7: BACKUP ====================

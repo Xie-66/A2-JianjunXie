@@ -11,6 +11,7 @@ public abstract class Attraction {
     private Staff operator;
     private boolean closed;
     private int cyclesRun;
+    private Park park;
     protected final LinkedList<Visitor> waitingLine;
     protected final ArrayList<Visitor> servedHistory;
 
@@ -30,6 +31,7 @@ public abstract class Attraction {
         this.operator = null;
         this.closed = false;
         this.cyclesRun = 0;
+        this.park = null;
         this.waitingLine = new LinkedList<>();
         this.servedHistory = new ArrayList<>();
     }
@@ -60,6 +62,10 @@ public abstract class Attraction {
 
     public void setClosed(boolean closed) {
         this.closed = closed;
+    }
+
+    public void setPark(Park park) {
+        this.park = park;
     }
 
     public int getCyclesRun() {
@@ -203,7 +209,7 @@ public abstract class Attraction {
         }
     }
 
-    // ==================== PART 5: SHARED CYCLE MACHINERY ====================
+    // ==================== PART 5 & 8: SHARED CYCLE MACHINERY ====================
 
     protected int serveWaitingVisitors(int maximum) {
         int served = 0;
@@ -213,6 +219,9 @@ public abstract class Attraction {
             System.out.println("  " + name + " served " + visitor.getName()
                     + " (id=" + visitor.getId() + ")");
             served++;
+        }
+        if (park != null && served > 0) {
+            park.recordVisitorsServed(served);
         }
         return served;
     }

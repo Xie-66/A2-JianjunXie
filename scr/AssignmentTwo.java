@@ -3,6 +3,9 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 
 public class AssignmentTwo {
@@ -255,6 +258,86 @@ public class AssignmentTwo {
         }
 
         System.out.println("END OF PART 7");
+        
+        // ==================== PART 8: RUNNING THE PARK CONCURRENTLY ====================
+        System.out.println("\n===== PART 8: RUNNING THE PARK CONCURRENTLY =====");
+
+        Park busyPark = new Park("Concurrency Park");
+
+        Ride giantSwing = new Ride("R10", "Giant Swing", 2, 1.30);
+        Ride logFlume = new Ride("R11", "Log Flume", 3, 1.25);
+        Show streetParade = new Show("S10", "Street Parade", 4, "16:00");
+
+        busyPark.registerAttraction(giantSwing);
+        busyPark.registerAttraction(logFlume);
+        busyPark.registerAttraction(streetParade);
+
+        giantSwing.assignOperator(s1);
+        logFlume.assignOperator(s2);
+        streetParade.assignOperator(s3);
+
+        ArrayList<Visitor> crowd = new ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            crowd.add(new Visitor(300 + i, "Guest" + (i + 1), 18 + i, "STANDARD"));
+        }
+        for (Visitor visitor : crowd) {
+            giantSwing.addVisitorToLine(visitor);
+            logFlume.addVisitorToLine(visitor);
+            streetParade.addVisitorToLine(visitor);
+        }
+
+        System.out.println("-- Starting three attractions at the same time --");
+
+        ExecutorService pool = Executors.newFixedThreadPool(3);
+
+        pool.submit(new Runnable() {
+            @Override
+            public void run() {
+                for (int cycle = 1; cycle <= 3; cycle++) {
+                    giantSwing.runCycle();
+                }
+            }
+        });
+
+        pool.submit(new Runnable() {
+            @Override
+            public void run() {
+                for (int cycle = 1; cycle <= 3; cycle++) {
+                    logFlume.runCycle();
+                }
+            }
+        });
+
+        pool.submit(new Runnable() {
+            @Override
+            public void run() {
+                for (int cycle = 1; cycle <= 3; cycle++) {
+                    streetParade.runCycle();
+                }
+            }
+        });
+
+        pool.shutdown();
+
+        try {
+            if (pool.awaitTermination(10, TimeUnit.SECONDS)) {
+                System.out.println("-- All attractions have finished --");
+            } else {
+                System.out.println("-- Timed out waiting for the attractions --");
+            }
+        } catch (InterruptedException e) {
+            System.out.println("Interrupted while waiting: " + e.getMessage());
+        }
+
+        int sumOfSeatCounts = giantSwing.getServedCount()
+                + logFlume.getServedCount()
+                + streetParade.getServedCount();
+
+        System.out.println("Park-wide total from AtomicInteger : " + busyPark.getTotalVisitorsServed());
+        System.out.println("Sum of per-attraction seat counts  : " + sumOfSeatCounts);
+
+        System.out.println("END OF PART 8");
+
 
 
 
