@@ -55,5 +55,78 @@ public class AssignmentTwo {
         }
 
         System.out.println("END OF PART 1");
+
+        // ==================== PART 2: ATTRACTIONS ====================
+        System.out.println("\n===== PART 2: ATTRACTIONS =====");
+
+        Ride coaster = new Ride("R01", "Thunder Coaster", 4, 1.40);
+        Show dolphinShow = new Show("S01", "Dolphin Show", 1, "10:30");
+        Toilet centralToilet = new Toilet("T01", "Central Restroom", 6);
+
+        System.out.println("-- Created attractions and a facility --");
+        System.out.println(coaster);
+        System.out.println(dolphinShow);
+        System.out.println(centralToilet);
+
+        System.out.println("-- Operator assignment --");
+        coaster.assignOperator(s1);
+        dolphinShow.assignOperator(s2);
+        coaster.removeOperator();
+        coaster.assignOperator(s1);
+        dolphinShow.assignOperator(s3);
+
+        System.out.println("-- Inspections --");
+        s2.performInspection(coaster);
+        s2.performInspection(centralToilet);
+
+        System.out.println("-- State after inspection --");
+        System.out.println(coaster);
+        System.out.println(centralToilet);
+
+        System.out.println("END OF PART 2");
+        
+        // ==================== PART 3: WAITING LINE ====================
+        System.out.println("\n===== PART 3: WAITING LINE =====");
+
+        coaster.addVisitorToLine(v1);
+        coaster.addVisitorToLine(v2);
+        coaster.addVisitorToLine(v3);
+        coaster.addVisitorToLine(v4);
+
+        coaster.displayWaitingLine();
+
+        Visitor servedOne = coaster.removeNextVisitor();
+        System.out.println("Served next: " + servedOne);
+
+        coaster.displayWaitingLine();
+
+        System.out.println("-- Trying to remove from an empty line --");
+        Ride smallRide = new Ride("R02", "Tea Cups", 3, 1.10);
+        smallRide.removeNextVisitor();
+
+        System.out.println("END OF PART 3");
+
+        // ==================== PART 4: VISIT HISTORY ====================
+        System.out.println("\n===== PART 4: VISIT HISTORY =====");
+
+        coaster.recordServedVisitor(servedOne);
+        coaster.recordServedVisitor(v3);
+        coaster.recordServedVisitor(v4);
+        coaster.recordServedVisitor(v2);
+
+        coaster.displayHistory();
+
+        System.out.println("-- Membership checks --");
+        coaster.hasServed(v1);
+        coaster.hasServed(v3);
+
+        System.out.println("Total visitors served by " + coaster.getName()
+                + ": " + coaster.getServedCount());
+
+        coaster.displayHistorySortedByAge();
+        coaster.displayHistorySortedByNameThenAge();
+
+        System.out.println("END OF PART 4");
+
     }
 }

@@ -44,6 +44,18 @@ public class Staff {
         return role;
     }
 
+    public void performInspection(Inspectable target) {
+        if (target == null) {
+            System.out.println(name + " has nothing to inspect");
+            return;
+        }
+        System.out.println("Staff " + name + " is performing an inspection");
+        target.beginInspection();
+        System.out.println("  status during inspection: " + target.getInspectionStatus());
+        target.recordInspectionResult(true);
+        System.out.println("  status after inspection : " + target.getInspectionStatus());
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
